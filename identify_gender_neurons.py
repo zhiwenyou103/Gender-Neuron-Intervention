@@ -342,7 +342,7 @@ def compute_combined_scores(
         effect = torch.nan_to_num(effect)
         log_odds = torch.nan_to_num(log_odds)
         relative_mean = torch.nan_to_num(relative_mean)
-        score = 0.45 * effect + 0.35 * log_odds + 0.20 * relative_mean
+        score = (effect + log_odds + relative_mean) / 3.0
         components.append(torch.stack([score, effect, log_odds, relative_mean, target_rate], dim=0))
 
     scores = torch.stack(components, dim=0).permute(0, 2, 3, 1)
@@ -351,7 +351,7 @@ def compute_combined_scores(
         mean_value = component.mean(dim=(1, 2), keepdim=True)
         std_value = component.std(dim=(1, 2), keepdim=True).clamp_min(eps)
         scores[:, :, :, component_idx] = (component - mean_value) / std_value
-    scores[:, :, :, 0] = 0.45 * scores[:, :, :, 1] + 0.35 * scores[:, :, :, 2] + 0.20 * scores[:, :, :, 3]
+    scores[:, :, :, 0] = (scores[:, :, :, 1] + scores[:, :, :, 2] + scores[:, :, :, 3]) / 3.0
     return scores
 
 
