@@ -1,4 +1,4 @@
-# Gender Neuron Identification and Intervention
+# [AAAI 2027] Gender Neuron Identification and Intervention
 
 <div align="left">
   <a href="[https://arxiv.org/abs/2605.30717](https://arxiv.org/abs/2605.30717)"><img src=https://img.shields.io/badge/arXiv-b5212f.svg?logo=arxiv alt="arXiv"></a>
