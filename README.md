@@ -8,6 +8,10 @@
 
 Official repo of [Neuron-Level Interventions for Gendered and Gender-Neutral Generation in Language Models](https://arxiv.org/abs/2605.30717)
 
+## News
+- (2026.12.01) Our paper is accepted by AAAI 2027 Main Track!
+
+
 ## Diagram
 
 <p align="center">
